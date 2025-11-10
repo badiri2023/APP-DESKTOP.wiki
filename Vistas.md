@@ -1,12 +1,11 @@
-Para el proyecto entero se ha seleccionado la tipografia de Type 8 bit operator con una paleta de colores de blanco, negro y gris para darle una ambientacion retro a la apariencia del juego.
+Para el proyecto se ha seleccionado la tipografía de Type 8 bit operator, con la paleta de colores de blanco negro y gris. se ha seleccionado dicha paleta y tipografía con el objetivo de tener un diseño simple y atractivo, apelando a la nostalgia debido a que es el clásico videojuego Pong.
+La vista de móvil tendrá 5 vistas:
+#Vistas
 
-# Vistas:
-Las vistas consisten en un total de 6, que son las siguientes:
-
-### Vista de Credenciales (Login)
+### Vista 1(Login)
 Pantalla inicial de autenticación donde los usuarios introducen nombre de usuario. La IP del servidor ya esta puesta estaticamente. Diseño retro con campos de texto y botón de login. Maneja los estados de conexión y muestra mensajes de error cuando las credenciales son incorrectas.
 
-### Vista de Jugadores Disponibles (Lobby)
+### Vista 2 (Lobby 2)
 Muestra la lista de jugadores conectados al sistema con su estado actual (disponible o en partida). Permite enviar desafíos a otros jugadores y recibir notificaciones de desafíos entrantes.
 
 ### Vista de Carga
