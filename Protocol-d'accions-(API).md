@@ -2,47 +2,48 @@ sequenceDiagram
     participant ClienteA
     participant Servidor
     participant ClienteB
-    participant Raspberry
 
-    %% Autenticación
-    ClienteA->>Servidor: login_request { username, password }
-    Servidor-->>ClienteA: login_response { success, user_id }
-
-    %% Lobby y Lista de Jugadores
-    ClienteA->>Servidor: get_players_list
-    Servidor-->>ClienteA: players_list { [player_id, name, status] }
+    %% Conexión y Autenticación
+    ClienteA->>Servidor: connect_request { server_url, user_name }
+    Servidor-->>ClienteA: connection_response { accepted: true/false, error_message }
+    
+    %% Vista de Selección de Oponente
+    Servidor-->>ClienteA: players_list { [user_name, available: boolean] }
     Servidor-->>ClienteB: players_list
+    
+    ClienteA->>Servidor: player_selected { target_user_name }
+    Servidor-->>ClienteA: player_info { user_name, available }
+    
+    ClienteA->>Servidor: challenge_request { target_user_name }
+    Servidor-->>ClienteB: challenge_received { from_user_name }
+    
+    ClienteB->>Servidor: challenge_response { accepted: true/false }
+    Servidor-->>ClienteA: challenge_result { accepted: true/false }
 
-    %% Desafío entre Jugadores
-    ClienteA->>Servidor: challenge_request { target_player_id }
-    Servidor-->>ClienteB: challenge_received { from_player_id }
-    ClienteB->>Servidor: challenge_response { accepted: true }
-    Servidor-->>ClienteA: challenge_response { accepted: true }
+    %% Vista de Carga
+    Servidor-->>ClienteA: loading_start { progress: 0% }
+    Servidor-->>ClienteB: loading_start
+    Servidor-->>ClienteA: loading_update { progress: 50% }
+    Servidor-->>ClienteB: loading_update
+    Servidor-->>ClienteA: loading_complete
+    Servidor-->>ClienteB: loading_complete
 
-    %% Preparación de Partida
-    Servidor-->>ClienteA: loading_state { match_id, opponent_info }
-    Servidor-->>ClienteB: loading_state
-    Servidor-->>Raspberry: loading_state
+    %% Vista de Juego con Ruleta
+    Servidor-->>ClienteA: game_ready
+    Servidor-->>ClienteB: game_ready
+    Servidor-->>ClienteA: roulette_start
+    Servidor-->>ClienteB: roulette_start
+    Servidor-->>ClienteA: roulette_result { starting_player }
+    Servidor-->>ClienteB: roulette_result
 
-    %% Selección de Turno
-    Servidor-->>ClienteA: start_turn_selection
-    ClienteA->>Servidor: spin_request
-    Servidor-->>ClienteA: spin_result { starting_player_id }
-    Servidor-->>ClienteB: spin_result
-    Servidor-->>Raspberry: spin_result
-
-    %% Inicio de Partida
-    Servidor-->>ClienteA: match_starting { countdown: 3 }
-    Servidor-->>ClienteB: match_starting
-    Servidor-->>Raspberry: match_starting
-
-    %% Juego en Tiempo Real
-    Servidor-->>ClienteA: game_state { positions, scores }
+    %% Vista de Juego Principal
+    Servidor-->>ClienteA: match_start { scores, timer, ball_position }
+    Servidor-->>ClienteB: match_start
+    
     ClienteA->>Servidor: player_move { direction }
-    Servidor-->>ClienteB: game_state
-    Servidor-->>Raspberry: game_state
+    Servidor-->>ClienteB: game_state_update
+    Servidor-->>ClienteA: game_state_update
 
     %% Fin de Partida
-    Servidor-->>ClienteA: match_end { winner_id, score }
+    Servidor-->>ClienteA: match_end { winner, final_score, time_remaining }
     Servidor-->>ClienteB: match_end
-    Servidor-->>Raspberry: match_end
