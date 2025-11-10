@@ -3,7 +3,7 @@ Para el proyecto entero se ha seleccionado la tipografia de Type 8 bit operatorc
 # Vistas:
 Las vistas consisten en un total de 6, que son las siguientes:
 
-## ### Vista de Credenciales (Login)
+### Vista de Credenciales (Login)
 Pantalla inicial de autenticación donde los usuarios introducen nombre de usuario. La IP del servidor ya esta puesta estaticamente. Diseño retro con campos de texto y botón de login. Maneja los estados de conexión y muestra mensajes de error cuando las credenciales son incorrectas.
 
 ## Vista de Jugadores Disponibles (Lobby)
