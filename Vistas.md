@@ -16,9 +16,9 @@ La segunda vista será para la lista de espera para los jugadores, la cual const
 La tercera vista será una simple pantalla de carga, donde nos mostrará un texto de carga y una barra con con contraste gris que irá progresando mientras prepara la los datos de la partida y una vez completada la carga pasaremos a la siguiente vista.
 
 ### Vista 4 (Game)
-Interfaz interactiva que determina aleatoriamente qué jugador inicia la partida. Incluye una ruleta animada con los nombres de ambos jugadores y efectos visuales durante el giro. El resultado define el turno inicial del juego.
 
-Pantalla principal del Pong donde se desarrolla la partida. Muestra el campo de juego con las palas, la pelota y el marcador actualizado en tiempo real. Los controles permiten mover la pala hacia arriba y abajo mediante teclado.
+La cuarta vista será el preludio del juego, donde nos mostrará el campo de juego delimitado con una franja blanca con perímetro rectangular con los laterales menores con dos espacios vacíos que harán la función de porterías, el cual tendremos dos rectángulos mas pequeños que harán la función de jugador. En la parte superior, y de forma centrada, fuera del campo de juego, se mostrará un panel de puntuación inicial de "0 : 0" . En la parte central del campo se mostrará una ruleta que nos hará la función de seleccionar quien será asignado como el jugador 1, una vez elegido se remplazará la ruleta por la pelota en la parte central y esta se dirigirá hacia el jugador 1. Una vez alcanzara la puntuación de 5 puntos uno de los jugadores, esta pasará a al vista final.
 
 ### Vista 5 (Game Over)
-Pantalla final que muestra el resultado de la partida (ganador, perdedor o empate) junto con el marcador definitivo. Ofrece opciones para solicitar revancha contra el mismo oponente o volver al lobby principal de jugadores.
+
+La quinta vista será la pantalla de Game Over, donde nos mostrará el nombre del jugador ganador y dos botones para enviar solicitud de revancha o  de volver a la segunda vista para seleccionar nuevo jugador, en caso de que uno de los jugadores decida volver sin proponer revancha, se deshabilitará el botón de revancha quedando solo el botón de volver.
