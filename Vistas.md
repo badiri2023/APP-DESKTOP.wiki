@@ -8,7 +8,7 @@ Pantalla inicial de autenticación donde los usuarios introducen nombre de usuar
 ### Vista 2 (Lobby Players)
 Muestra la lista de jugadores conectados al sistema con su estado actual (disponible o en partida). Permite enviar desafíos a otros jugadores y recibir notificaciones de desafíos entrantes.
 
-### Vista 3 (Charge)
+### Vista 3 (Loading Screen)
 Pantalla de transición que se muestra cuando un desafío ha sido aceptado. Presenta una animación de carga mientras el servidor prepara la partida, junto con información del oponente y el identificador de match.
 
 ### Vista 4 (Game)
