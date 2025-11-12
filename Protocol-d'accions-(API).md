@@ -22,7 +22,7 @@ sequenceDiagram
     Servidor-->>ClienteA: connection_response { accepted: true/false, error_message }
 ```
 
-### 1. Conexión y Autenticación
+### 2. Vista de Selección de Oponente
 ```mermaid
 sequenceDiagram
     participant ClienteA
@@ -38,7 +38,7 @@ sequenceDiagram
     Servidor-->>ClienteA: challenge_result { accepted: true/false }
 ```
 
-### 1. Conexión y Autenticación
+### 3. Vista de Carga
 ```mermaid
 sequenceDiagram
     participant ClienteA
@@ -52,7 +52,7 @@ sequenceDiagram
     Servidor-->>ClienteB: loading_complete
 ```
 
-### 1. Conexión y Autenticación
+### 4. Vista de Juego con Ruleta 
 ```mermaid
 sequenceDiagram
     participant ClienteA
@@ -66,7 +66,7 @@ sequenceDiagram
     Servidor-->>ClienteB: roulette_result
 ```
 
-### 1. Conexión y Autenticación
+### 5. Vista de Juego Principal 
 ```mermaid
 sequenceDiagram
     participant ClienteA
@@ -79,7 +79,7 @@ sequenceDiagram
     Servidor-->>ClienteA: game_state_update
 ```
 
-### 1. Conexión y Autenticación
+### 6. Vista de Fin de Partida
 ```mermaid
 sequenceDiagram
     participant ClienteA
