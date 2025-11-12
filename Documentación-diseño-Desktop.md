@@ -1,8 +1,6 @@
 Para el proyecto se ha seleccionado la tipografía de Type 8 bit operator, con la paleta de colores de blanco negro y gris. se ha seleccionado dicha paleta y tipografía con el objetivo de tener un diseño simple y atractivo, apelando a la nostalgia.
 La vista de móvil tendrá 5 vistas:
 
-#Vistas
-
 ### Vista 1(Login)
 
 La primera vista será para la introducción de credenciales y la cara de la aplicación en si misma, donde al iniciar tenemos el nombre de la aplicación con  tipografía 8 bit operator de forma centralizada, debajo de ello de forma ordenado verticalmente y centrado, dos input para introducir la IP del servidor que estará puesto estáticamente y el nombre del jugador, una vez introducidos tenemos el botón para aceptar, en caso de que se ha introducido de forma errónea, esta mostrará un mensaje de error de conexión o nombre ya existente, y en caso contrario este procederá con la siguiente vista.
