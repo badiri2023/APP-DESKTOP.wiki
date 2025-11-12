@@ -47,5 +47,4 @@ sequenceDiagram
     %% Fin de Partida
     Servidor-->>ClienteA: match_end { winner, final_score, time_remaining }
     Servidor-->>ClienteB: match_end
-
-<img width="5000" height="2500" alt="diagrama2" src="https://github.com/user-attachments/assets/5f8c91cf-b73c-4f6d-bdb4-05d8b3cbae01" />
+```
