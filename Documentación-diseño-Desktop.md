@@ -20,3 +20,6 @@ La cuarta vista será el preludio del juego, donde nos mostrará el campo de jue
 ### Vista 5 (Game Over)
 
 La quinta vista será la pantalla de Game Over, donde nos mostrará el nombre del jugador ganador y dos botones para enviar solicitud de revancha o  de volver a la segunda vista para seleccionar nuevo jugador, en caso de que uno de los jugadores decida volver sin proponer revancha, se deshabilitará el botón de revancha quedando solo el botón de volver.
+
+
+<img width="722" height="686" alt="image" src="https://github.com/user-attachments/assets/f98282cd-a6e4-4df0-b22e-ae1ab48775d3" />
