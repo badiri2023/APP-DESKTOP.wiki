@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     participant ClienteA
     participant Servidor
