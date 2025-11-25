@@ -25,6 +25,7 @@ sequenceDiagram
     Servidor-->>Cliente: {"type":"welcome","message":"..."}
     Cliente->>Servidor: {"type":"getPlayers"}
     Servidor-->>Cliente: {"type":"playersList","list":["player1","player2"]}
+```
 2. Selección de Oponente (ViewOpponentSelection)
 ```mermaid
 sequenceDiagram
