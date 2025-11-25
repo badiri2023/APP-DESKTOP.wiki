@@ -84,9 +84,9 @@ sequenceDiagram
     Servidor-->>ClienteB: {"type":"game_over","winner":"ClienteA","score1":5,"score2":3}
     ClienteA->>Servidor: {"type":"rematchRequest"} (opcional)
     ClienteB->>Servidor: {"type":"rematchResponse","accepted":true} (opcional)
+```
 6. Desconexión Durante Partida
-mermaid
-Copy code
+```mermaid
 sequenceDiagram
     participant ClienteA
     participant Servidor
@@ -96,14 +96,16 @@ sequenceDiagram
     GameSession->>Servidor: cleanup
     Servidor-->>ClienteA: {"type":"player_disconnected","disconnected_player":"ClienteB","message":"..."}
 ```
-Resumen de Estados del Cliente
-Estado	Vista	Descripción	Transición
-Conectando	ViewLogin	Estableciendo conexión WebSocket	→ Registrado
-Registrado	ViewOpponentSelection	Nickname aceptado, viendo jugadores	→ Desafiando
-Desafiando	ViewOpponentSelection	Invitación enviada a oponente	→ Aceptado/Rechazado
-Cargando	ViewLoading	Transición a partida, inicio	→ Juego Listo
-En Partida	ViewGame	Juego activo	→ Partida Terminada
-Partida Terminada	ViewGameOver	Resultados finales	→ Volver a Lobby
+## Resumen de Estados del Cliente
+
+| Estado             | Vista                 | Descripción                        | Transición           |
+|--------------------|-----------------------|------------------------------------|----------------------|
+| Conectando         | ViewLogin             | Estableciendo conexión WebSocket   | → Registrado         |
+| Registrado         | ViewOpponentSelection | Nickname aceptado, viendo jugadores | → Desafiando         |
+| Desafiando         | ViewOpponentSelection | Invitación enviada a oponente      | → Aceptado/Rechazado |
+| Cargando           | ViewLoading           | Transición a partida, inicio       | → Juego Listo        |
+| En Partida         | ViewGame              | Juego activo                       | → Partida Terminada  |
+| Partida Terminada  | ViewGameOver          | Resultados finales                 | → Volver a Lobby     |
 
 Mensajes Clave del Servidor
 Mensajes de Control
